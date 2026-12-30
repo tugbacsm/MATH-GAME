@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Speed Game</title>
+    <link rel="stylesheet" href="proje.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div id="selectionArea">
+        <h2>Select Operation</h2>
+        <select id="operationSelect">
+            <option value="">Random</option>
+            <option value="+">Addition</option>
+            <option value="-">Subtraction</option>
+            <option value="*">Multiplication</option>
+            <option value="/">Division</option>
+        </select>
+        <button onclick="gameStart()">Start Game</button>
+    </div>
+
+    <div id="gameArea" class="hidden">
+        <div class="top-bar">
+            <span>Question: <b id="questionNo">1</b>/10</span>
+            <span>Time Left: <b id="time">10</b> s</span>
+        </div>
+
+        <div id="question" class="question"></div>
+
+    <input type="number" id="answerInput" inputmode="decimal" placeholder="Type your answer..." oninput="this.value = this.value.replace(/[^0-9]/g, '')">        
+    <button id="gonder" type="button">Submit</button>
+    </div>
+
+    <div id="resultArea" class="hidden">
+        <h2>Game Over!</h2>
+
+        <div id="messages"></div>
+
+        <p>Score: <b id="score">0</b></p>
+        <p>Correct: <b id="correct">0</b></p>
+        <p>Wrong: <b id="wrong">0</b></p>
+        <p>Blank: <b id="blank">0</b></p>
+        <p>Total Time: <b id="totalTime">0</b> s</p>
+
+        <button onclick="playAgain()">Play Again</button>
+
+        <hr>
+
+        <h3>Game History</h3>
+        <button onclick="printGamesByScore()">Sort by Score</button>
+        <button onclick="printNormalGames()">All Games</button>
+
+        <div id="gameHistory"></div>
+    </div>
+
+</div>
+
+<script src="proje.js"></script>
+</body>
+</html>
